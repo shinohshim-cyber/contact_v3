@@ -6,11 +6,12 @@ import vo.Contact;
 import java.util.*;
 
 public class ContactView {
-    private final  Scanner sc;
-    private final ContactService service = new ContactService();
+    private final Scanner sc;
+    private final ContactService service;
 
-    public ContactView(Scanner sc) {
+    public ContactView(Scanner sc, ContactService service) {
         this.sc = sc;
+        this.service = service;
     }
 
     public void run(){
@@ -44,12 +45,12 @@ public class ContactView {
     private void search(){
         System.out.println("검색할 이름의 일부를 입력하세요.");
         String name = sc.next();
-        Map<Integer, Contact> searchList = service.search(name);
+        Map<Long, Contact> searchList = service.search(name);
         if(searchList.size() == 0){
             System.out.println("검색 결과 없습니다.");
         }
         else{
-            for(Integer key : searchList.keySet()){
+            for(Long key : searchList.keySet()){
                 Contact contact = searchList.get(key);
                 System.out.println(contact);
             }
@@ -57,37 +58,42 @@ public class ContactView {
     }
 
     private void create(){
-        System.out.println("이름 입력하세요.");
+        //  이름과 나이, 전화번호를 입력받아서
+        //  서비스에 전달한다.
+        System.out.println("이름 : ");
         String name = sc.next();
-        System.out.println("전화번호를 입력하세요");
+        System.out.println("나이 : ");
+        int age = sc.nextInt();
+        System.out.println("전화 : ");
         String phone = sc.next();
-        service.create(name, phone);
+        //  받은 값들을 service.ContactServer.insert() 전달
+        service.insert(name, age, phone);
     }
 
     private void readAll(){
-        Map<Integer, Contact> list = service.findAll();
+        Map<Long, Contact> list = service.findAll();
         if(list.size() == 0) {
             System.out.println("목록이 없습니다.");
             return;
         }
-        for(Integer key : list.keySet()){
+        for(Long key : list.keySet()){
             Contact contact = list.get(key);
             System.out.println(contact);
         }
     }
 
     private void update(){
-        Map<Integer, Contact> list = service.findAll();
+        Map<Long, Contact> list = service.findAll();
         if(list.size() == 0) {
             System.out.println("리스트가 비어있어요.");
             System.out.println("메뉴로 이동합니다.");
         }else {
-            for(Integer key : list.keySet()){
+            for(Long key : list.keySet()){
                 Contact contact = list.get(key);
                 System.out.println(contact);
             }
             System.out.println("수정할 id를 입력하세요.");
-            int id = sc.nextInt();
+            Long id = sc.nextLong();
             Optional<Contact> contact = service.findById(id);
             if(contact.isPresent()){
                 Contact afterContact = contact.get();
@@ -105,17 +111,17 @@ public class ContactView {
     }
 
     private void delete(){
-        Map<Integer, Contact> list = service.findAll();
+        Map<Long, Contact> list = service.findAll();
         if(list.size() == 0) {
             System.out.println("리스트가 비어있어요.");
             System.out.println("메뉴로 이동합니다.");
         }else {
-            for(Integer key : list.keySet()){
+            for(Long key : list.keySet()){
                 Contact contact = list.get(key);
                 System.out.println(contact);
             }
             System.out.println("삭제할 id를 입력하세요.");
-            int id = sc.nextInt();
+            Long id = sc.nextLong();
             service.delete(id);
         }
     }
