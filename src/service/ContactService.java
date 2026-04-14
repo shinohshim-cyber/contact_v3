@@ -22,7 +22,7 @@ public class ContactService {
         return contactRepository.findAll();
     }
 
-    public Optional<Contact> findById(Long id) {
+    public boolean findById(Long id) {
         return contactRepository.findById(id);
     }
 
@@ -42,12 +42,16 @@ public class ContactService {
         }
     }
 
-    public void delete(Long id) {
-        Optional<Contact> contact  = contactRepository.findById(id);
-        if(contact.isPresent()){
-            contactRepository.delete(id);
+    public void delete(Long deleteId) {
+        System.out.println("[ContactService.delete()]");
+        //  해당 아이디 존재 확인
+        boolean existId = contactRepository.findById(deleteId);
+        //  있다면 삭제 요청
+        if(existId){
+            System.out.println("정상적으로 삭제되었습니다.");
+            contactRepository.deleteById(deleteId);
         }else{
-            System.out.println("존재하지 않는 id입니다.");
+            System.out.println("존재하지 않는 ID 입니다.");
         }
     }
 

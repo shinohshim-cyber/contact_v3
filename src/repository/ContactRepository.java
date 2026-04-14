@@ -26,13 +26,9 @@ public class ContactRepository {
         return state.getStore();
     }
 
-    public Optional<Contact> findById(Long id) {
-        for(Long key : state.getStore().keySet()){
-            Contact contact = state.getStore().get(key);
-            return Optional.of(contact);
-        }
-
-        return Optional.empty();
+    public boolean findById(Long deleteId) {
+        System.out.println("[ContactRepository.findById()]");
+        return state.getStore().containsKey(deleteId);
     }
 
     public Map<Long, Contact> search(String name) {
@@ -46,13 +42,8 @@ public class ContactRepository {
         return searchResult;
     }
 
-    public void delete(Long id) {
-        for(Long key : state.getStore().keySet()){
-            if(key == id) {
-                state.getStore().remove(id);
-                System.out.println("삭제되었습니다.");
-                return;
-            }
-        }
+    public void deleteById(Long deleteId) {
+        System.out.println("[ContactRepository.deleteById()]");
+        state.getStore().remove(deleteId);
     }
 }
