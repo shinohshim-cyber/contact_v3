@@ -31,17 +31,6 @@ public class ContactRepository {
         return state.getStore().containsKey(deleteId);
     }
 
-    public Map<Long, Contact> search(String name) {
-        Map<Long, Contact> searchResult = new HashMap<>();
-        for (Long key : state.getStore().keySet()) {
-            Contact contact = state.getStore().get(key);
-            if (contact.getName().contains(name)) {
-                searchResult.put(key, contact);
-            }
-        }
-        return searchResult;
-    }
-
     public void deleteById(Long deleteId) {
         System.out.println("[ContactRepository.deleteById()]");
         state.getStore().remove(deleteId);

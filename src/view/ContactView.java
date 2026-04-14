@@ -43,22 +43,22 @@ public class ContactView {
     }
 
     private void search(){
-        System.out.println("검색할 이름의 일부를 입력하세요.");
-        String name = sc.next();
-        Map<Long, Contact> searchList = service.search(name);
-        if(searchList.size() == 0){
-            System.out.println("검색 결과 없습니다.");
-        }
-        else{
-            for(Long key : searchList.keySet()){
-                Contact contact = searchList.get(key);
-                System.out.println(contact);
+        System.out.println("[ContactView.search()]");
+        System.out.println("검색어(이름) : ");
+        String keyword = sc.next();
+        Map<Long, Contact> result = service.search(keyword);
+        //   검색결과 출력
+        if (result.isEmpty()) {
+            System.out.println("검색 결과가 없습니다.");
+        } else {
+            for (Long key : result.keySet()) {
+                System.out.println(result.get(key));
             }
         }
     }
 
     private void create(){
-        System.out.println("[ContactRepository.create()]");
+        System.out.println("[ContactView.create()]");
         //  이름과 나이, 전화번호를 입력받아서
         //  서비스에 전달한다.
         System.out.println("이름 : ");
@@ -72,7 +72,7 @@ public class ContactView {
     }
 
     private void readAll(){
-        System.out.println("[ContactRepository.readAll()]");
+        System.out.println("[ContactView.readAll()]");
         //  맵을 읽어와서 화면 출력
         Map<Long, Contact> store = service.findAll();
         //  store 비어 있으면 없다고 출력한 후 종료

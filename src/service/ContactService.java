@@ -52,8 +52,19 @@ public class ContactService {
         }
     }
 
-    public Map<Long, Contact> search(String name) {
-        return contactRepository.search(name);
+    public Map<Long, Contact> search(String keyword) {
+        System.out.println("[ContactService.search()]");
+        //  결과를 담을 맵 선언
+        Map<Long, Contact> result = new HashMap<>();
+        //  전체를 돌면서 이름에 keyword가 있는지 확인
+        //  있으면 result에다 담는다.
+        for (Long key : state.getStore().keySet()) {
+            Contact contact = state.getStore().get(key);
+            if (contact.getName().contains(keyword)) {
+                result.put(key, contact);
+            }
+        }
+        return result;
     }
 
     public void insert(String name, int age, String phone) {
