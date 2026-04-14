@@ -26,19 +26,16 @@ public class ContactService {
         return contactRepository.findById(id);
     }
 
-    public void update(Long id, Contact afterContact) {
-        boolean del = false;
-        for(Long key : state.getStore().keySet()){
-            if(key == id) {
-                del = true;
-                state.getStore().put(id, afterContact);
-                break;
-            }
-        }
-        if(!del){
-            System.out.println("수정할 id가 없습니다.");
+    public void update(Long updateId, String updatePhone) {
+        System.out.println("[ContactService.update()]");
+        //  해당 아이디 존재 확인
+        boolean existId = contactRepository.findById(updateId);
+        //  있다면 수정 요청
+        if(existId){
+            contactRepository.updateById(updateId, updatePhone);
+            System.out.println("정상적으로 수정되었습니다.");
         }else{
-            System.out.println("수정되었습니다.");
+            System.out.println("존재하지 않는 ID 입니다.");
         }
     }
 

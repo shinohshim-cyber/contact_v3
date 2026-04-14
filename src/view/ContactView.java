@@ -89,29 +89,11 @@ public class ContactView {
     private void update(){
         System.out.println("[ContactView.update()]");
         Map<Long, Contact> store = service.findAll();
-        if(store.isEmpty()) {
-            System.out.println("저장된 자료가 없습니다.");
-            System.out.println("메뉴로 이동합니다.");
-        }else {
-            for(Long key : store.keySet()){
-                System.out.println( store.get(key));
-            }
-            System.out.println("수정 아이디 : ");
-            Long id = sc.nextLong();
-           boolean existId = service.findById(id);
-            if(existId){
-             /*   Contact afterContact = contact.get();
-                System.out.println(afterContact.getName() + " 수정할 이름 입력하세요.");
-                String name = sc.next();
-                System.out.println(afterContact.getPhone() + " 수정할 전화번호를 입력하세요");
-                String phone = sc.next();
-                afterContact.setName(name);
-                afterContact.setPhone(phone);
-                service.update(id, afterContact);*/
-            }else{
-                System.out.println("수정할 id를 입력하세요.");
-            }
-        }
+        System.out.println("수정할 아이디 : ");
+        Long updateId = sc.nextLong();
+        System.out.println("수정할 전화번호 : ");
+        String updatePhone = sc.next();
+        service.update(updateId, updatePhone);
     }
 
     private void delete(){
