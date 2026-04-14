@@ -58,6 +58,7 @@ public class ContactView {
     }
 
     private void create(){
+        System.out.println("[ContactRepository.create()]");
         //  이름과 나이, 전화번호를 입력받아서
         //  서비스에 전달한다.
         System.out.println("이름 : ");
@@ -71,14 +72,17 @@ public class ContactView {
     }
 
     private void readAll(){
-        Map<Long, Contact> list = service.findAll();
-        if(list.size() == 0) {
-            System.out.println("목록이 없습니다.");
+        System.out.println("[ContactRepository.readAll()]");
+        //  맵을 읽어와서 화면 출력
+        Map<Long, Contact> store = service.findAll();
+        //  store 비어 있으면 없다고 출력한 후 종료
+        if(store.isEmpty()) {
+            System.out.println("저장된 자료가 없습니다.");
             return;
         }
-        for(Long key : list.keySet()){
-            Contact contact = list.get(key);
-            System.out.println(contact);
+        //  출력
+        for(Long key : store.keySet()){
+            System.out.println(store.get(key));
         }
     }
 

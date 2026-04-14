@@ -15,12 +15,14 @@ public class ContactRepository {
     }
 
     public void save(Long id, Contact contact) {
+        System.out.println("[ContactRepository.save()]");
         state.getStore().put(id, contact);
         state.increaseId();
         System.out.println("추가되었습니다.");
     }
 
     public Map<Long, Contact> findAll() {
+        System.out.println("[ContactRepository.findAll()]");
         return state.getStore();
     }
 

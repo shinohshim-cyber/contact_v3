@@ -18,6 +18,7 @@ public class ContactService {
     }
 
     public Map<Long, Contact> findAll() {
+        System.out.println("[ContactService.findAll()]");
         return contactRepository.findAll();
     }
 
@@ -55,6 +56,7 @@ public class ContactService {
     }
 
     public void insert(String name, int age, String phone) {
+        System.out.println("[ContactService.insert()]");
         //Contact를 받은 데이터를 갖고 만들어요.
         Long id = state.getNextId();
         Contact contact = new Contact(id, name, age, phone);
